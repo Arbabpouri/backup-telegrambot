@@ -3,26 +3,32 @@ from os import path
 from time import sleep
 import aiocron
 from telethon.tl.types import PeerUser
+from telethon.tl.functions.messages import SendMultiMediaRequest
+# SendMultiMediaRequest()
+
 
 config = {
-    "apiID" : 123,
-    "apiHash" : "",
-    "botToken" : "",
-    "directory" : r"./salam/lala.txt",
-    "adminUserId" : 123, # int
-    "timeSleep" : 120 # min
+    "apiID" : 12345678,
+    "apiHash" : "your_api_hash_here",
+    "botToken" : "123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11",
+    "directory" : r"../../etc/x-ui/x-ui.db",
+    "adminUserId" : 931213973, # int
+    "timeSleep" : 1 # min
 }
 class CheckFile:
     def __init__(self) -> None:
         self.directory = config["directory"]
-    async def check_file(self):
+    def check_file(self):
         if not path.exists(self.directory):
-            text = "file zekr shode yaft nashod :|"
+            text = "file zekr shode yaft nashod :|\n"
             for char in text:
                 sleep(0.1)
                 print(char, end= "", flush= True)
             exit()
         return True
+
+CheckFile().check_file()
+
 
 client = TelegramClient(
     session= "bot",
@@ -34,7 +40,8 @@ client.start(bot_token= config["botToken"])
 
 @aiocron.crontab("*/{} * * * *".format(config["timeSleep"]))
 async def main():
-    CheckFile.check_file()
+    CheckFile().check_file()
     await client.send_file(PeerUser(config["adminUserId"]), config["directory"], caption= 'تقدیم با عشق')
 
+print("bot is online")
 client.run_until_disconnected()
